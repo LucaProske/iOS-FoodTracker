@@ -15,11 +15,17 @@ struct EntryListView: View {
         Entry(id: "Getränk", title: "Pepsi Max", calories: 550)
     ]
     var body: some View {
-        // 1.4 Liste hinzufügen \\
-        List {
-            ForEach(entries) { entry in
-                Text("\(entry.id): \(entry.title)")
+        // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
+        VStack {
+            List {
+                Section("Mahlzeiten \(entries.count)") {
+                    ForEach(entries) { entry in
+                        Text("\(entry.id): \(entry.title)")
+                    }
+                    .cornerRadius(15)
+                }
             }
+            .listStyle(.grouped)
         }
     }
 }
