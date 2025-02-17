@@ -7,7 +7,7 @@
 
 import Foundation
 // 1.2 Objekte erstellen \\
-struct Entry: Identifiable {
+struct Entry: Identifiable, Equatable {
     var id: String
     var title: String
     var date = Date()

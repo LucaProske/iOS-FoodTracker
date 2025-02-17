@@ -8,7 +8,7 @@
 import SwiftUI
 // 1.3 Array anlegen \\
 struct EntryListView: View {
-    var entries: [Entry] = [
+    @State var entries: [Entry] = [
         Entry(id: "Frühstück", title: "Haferflocken", calories: 250),
         Entry(id: "Supplement", title: "Eiweißshake", calories: 56),
         Entry(id: "Abendessen", title: "Reis mit Hänchen", calories: 245),
@@ -16,20 +16,27 @@ struct EntryListView: View {
     ]
     var body: some View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
-        VStack {
             List {
                 Section("Mahlzeiten \(entries.count)") {
                     ForEach(entries) { entry in
-                        Text("\(entry.id): \(entry.title)")
+                        Text(entry.title)
+                        // 1.6 Swipe Action "Löschen" integrieren \\
+                            .swipeActions {
+                                Button(role: .destructive) {
+                                    if let index = entries.firstIndex(where: {$0 == entry}) {
+                                        entries.remove(at: index)
+                                    }
+                                } label: {
+                                    Label("delete", systemImage: "trash")
+                                }
+                            }
                     }
-                    .cornerRadius(15)
                 }
             }
             .listStyle(.grouped)
-        }
     }
 }
 
-#Preview {
-    EntryListView()
-}
+    #Preview {
+        EntryListView()
+    }
