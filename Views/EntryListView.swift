@@ -15,7 +15,12 @@ struct EntryListView: View {
         Entry(id: "Getränk", title: "Pepsi Max", calories: 550)
     ]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        // 1.4 Liste hinzufügen \\
+        List {
+            ForEach(entries, id: \.id) { entry in
+                Text("\(entry.id): \(entry.title)")
+            }
+        }
     }
 }
 
