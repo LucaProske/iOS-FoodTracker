@@ -29,10 +29,18 @@
 			);
 			target = CE75F2042C8B1460001AD0A3 /* FoodTracker */;
 		};
+		CA2112FB2D63609C00EBAC57 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				EntryListView.swift,
+			);
+			target = CE75F2042C8B1460001AD0A3 /* FoodTracker */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		CA2112F22D635F6C00EBAC57 /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (CA2112F62D635FA400EBAC57 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
+		CA2112F72D63607800EBAC57 /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (CA2112FB2D63609C00EBAC57 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,9 +57,10 @@
 		CE75F1FC2C8B1460001AD0A3 = {
 			isa = PBXGroup;
 			children = (
-				CA2112F22D635F6C00EBAC57 /* Models */,
-				CE75F2072C8B1460001AD0A3 /* FoodTracker */,
 				CE75F2062C8B1460001AD0A3 /* Products */,
+				CA2112F22D635F6C00EBAC57 /* Models */,
+				CA2112F72D63607800EBAC57 /* Views */,
+				CE75F2072C8B1460001AD0A3 /* FoodTracker */,
 			);
 			sourceTree = "<group>";
 		};
