@@ -17,7 +17,7 @@ struct EntryListView: View {
     var body: some View {
         // 1.4 Liste hinzufügen \\
         List {
-            ForEach(entries, id: \.id) { entry in
+            ForEach(entries) { entry in
                 Text("\(entry.id): \(entry.title)")
             }
         }
