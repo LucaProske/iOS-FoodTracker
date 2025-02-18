@@ -9,13 +9,13 @@ import SwiftUI
 
 struct EntrySubView: View {
     @Binding var entries: [Entry]
-    @State private var showList = false
+    @State private var selectedEntry: Entry?
     var body: some View {
         
         ForEach(entries) { entry in
             HStack{
                 Button(action: {
-                    showList.toggle()
+                    selectedEntry = entry
                 }) {
                     Text(entry.title)
                         .font(.headline)
@@ -41,8 +41,9 @@ struct EntrySubView: View {
                     Label("delete", systemImage: "trash")
                 }
             }
-            .sheet(isPresented: $showList) {
-                Text(entry.calories)
+            // 2.3 Details Sheet \\
+            .sheet(item: $selectedEntry) { entry in
+                Text("\(entry.date, style: .date)")
                     .presentationDragIndicator(.visible)
                     .presentationDetents([.medium, .large])
             }

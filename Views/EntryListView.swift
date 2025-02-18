@@ -20,7 +20,7 @@ struct EntryListView: View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
         List {
             Section("Mahlzeiten: \(entries.count)") {
-                    EntrySubView(entries: $entries)
+                EntrySubView(entries: $entries)
             }
             .padding()
             Button("Mahlzeit hinzufügen"){
