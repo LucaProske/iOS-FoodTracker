@@ -19,19 +19,17 @@ struct EntryListView: View {
     var body: some View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
         List {
-            VStack(alignment: .trailing){
-                Button("Alles Löschen"){
-                    showAlert.toggle()
-                }
-                .tint(.red)
-            }
             Section("Mahlzeiten: \(entries.count)") {
-                EntrySubView(entries: $entries)
+                    EntrySubView(entries: $entries)
             }
             .padding()
-                Button("Mahlzeit hinzufügen"){
-                    showSheet.toggle()
-                }
+            Button("Mahlzeit hinzufügen"){
+                showSheet.toggle()
+            }
+            Button("Alles Löschen"){
+                showAlert.toggle()
+            }
+            .tint(.red)
         }
         .listStyle(.grouped)
         .sheet(isPresented: $showSheet) {
