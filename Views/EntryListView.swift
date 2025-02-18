@@ -9,12 +9,13 @@ import SwiftUI
 // 1.3 Array anlegen \\
 struct EntryListView: View {
     @State var entries: [Entry] = [
-        Entry(id: "Frühstück", title: "Haferflocken", calories: 250),
-        Entry(id: "Supplemment", title: "Eiweißshake", calories: 56),
-        Entry(id: "Snack", title: "Erbeeren", calories: 110),
-        Entry(id: "Getränk", title: "Cafe", calories: 80)
+        Entry(title: "Haferflocken", calories: "300", category: .food),
+        Entry(title: "Müsli", calories: "250", category: .snack),
+        Entry(title: "Erbeeren", calories: "110", category: .food),
+        Entry(title: "Cafe", calories: "80", category: .drink)
     ]
     @State private var showAlert = false
+    @State private var showSheet = false
     var body: some View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
         List {
@@ -27,15 +28,17 @@ struct EntryListView: View {
             Section("Mahlzeiten: \(entries.count)") {
                 EntrySubView(entries: $entries)
             }
-//            .background{
-//                RoundedRectangle(cornerRadius: 15)
-//                    .foregroundStyle(.white)
-//                    .shadow(radius: 5)
-//                    .frame(width: 380)
-//            }
             .padding()
+                Button("Mahlzeit hinzufügen"){
+                    showSheet.toggle()
+                }
         }
         .listStyle(.grouped)
+        .sheet(isPresented: $showSheet) {
+            AddEntrie(entries: $entries)
+                .presentationDragIndicator(.visible)
+                .presentationDetents([.medium, .large])
+        }
         // 2.1 Löschen Alert \\
         .alert("Achtung!", isPresented: $showAlert){
             Button("Abbrechen", role: .cancel){}
