@@ -10,33 +10,45 @@ import SwiftUI
 struct EntryListView: View {
     @State var entries: [Entry] = [
         Entry(id: "Frühstück", title: "Haferflocken", calories: 250),
-        Entry(id: "Supplement", title: "Eiweißshake", calories: 56),
-        Entry(id: "Abendessen", title: "Reis mit Hänchen", calories: 245),
-        Entry(id: "Getränk", title: "Pepsi Max", calories: 550)
+        Entry(id: "Supplemment", title: "Eiweißshake", calories: 56),
+        Entry(id: "Snack", title: "Erbeeren", calories: 110),
+        Entry(id: "Getränk", title: "Cafe", calories: 80)
     ]
+    @State private var showAlert = false
     var body: some View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
-            List {
-                Section("Mahlzeiten \(entries.count)") {
-                    ForEach(entries) { entry in
-                        Text(entry.title)
-                        // 1.6 Swipe Action "Löschen" integrieren \\
-                            .swipeActions {
-                                Button(role: .destructive) {
-                                    if let index = entries.firstIndex(where: {$0 == entry}) {
-                                        entries.remove(at: index)
-                                    }
-                                } label: {
-                                    Label("delete", systemImage: "trash")
-                                }
-                            }
-                    }
+        List {
+            VStack(alignment: .trailing){
+                Button("Alles Löschen"){
+                    showAlert.toggle()
                 }
+                .tint(.red)
             }
-            .listStyle(.grouped)
+            Section("Mahlzeiten: \(entries.count)") {
+                EntrySubView(entries: $entries)
+            }
+//            .background{
+//                RoundedRectangle(cornerRadius: 15)
+//                    .foregroundStyle(.white)
+//                    .shadow(radius: 5)
+//                    .frame(width: 380)
+//            }
+            .padding()
+        }
+        .listStyle(.grouped)
+        // 2.1 Löschen Alert \\
+        .alert("Achtung!", isPresented: $showAlert){
+            Button("Abbrechen", role: .cancel){}
+            Button("Alles löschen" ,role: .destructive){
+                entries.removeAll()
+            }
+        } message: {
+            Text("Möchten sie wirklich alle Einträge löschen ?")
+        }
     }
 }
 
-    #Preview {
-        EntryListView()
-    }
+
+#Preview {
+    EntryListView()
+}
