@@ -11,26 +11,21 @@ struct EntrySubView: View {
     @Binding var entries: [Entry]
     @State private var selectedEntry: Entry?
     var body: some View {
-        
         ForEach(entries) { entry in
-            HStack{
-                Button(action: {
-                    selectedEntry = entry
-                }) {
-                    Text(entry.title)
-                        .font(.headline)
-                        .foregroundStyle(.black)
-                }
-                Spacer()
-                Text("\(entry.calories) Kcal")
+            HStack {
+                Text(String(format: "%.1fKcal", entry.calories))
+                    .font(.caption)
                     .background{
                         RoundedRectangle(cornerRadius: 15)
-                            .foregroundStyle(.gray)
-                            .frame(width: 70, height: 30)
-                            .opacity(0.4)
+                            .foregroundStyle(.red)
+                            .opacity(0.5)
                     }
+                Spacer()
+                Text(entry.title)
+                Divider()
+                NavigationLink(destination: DetailView(entries: $entries)){}
+                    .frame(width: 10)
             }
-            
             // 1.6 Swipe Action "Löschen" integrieren \\
             .swipeActions {
                 Button(role: .destructive) {
@@ -45,7 +40,7 @@ struct EntrySubView: View {
             .sheet(item: $selectedEntry) { entry in
                 Text("\(entry.date, style: .date)")
                     .presentationDragIndicator(.visible)
-                    .presentationDetents([.medium, .large])
+                    .presentationDetents([.medium])
             }
         }
     }

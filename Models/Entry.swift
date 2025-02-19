@@ -6,17 +6,11 @@
 //
 
 import Foundation
-enum EntryType: String, CaseIterable {
-    case food = "Essen"
-    case drink = "Trinken"
-    case snack = "Snacks"
-    case other = "Andere"
-}
 // 1.2 Objekte erstellen \\
 struct Entry: Identifiable, Equatable {
     var id: UUID = UUID()
     var title: String
     var date = Date()
-    var calories: String
+    var calories: Double
     var category: EntryType
 }

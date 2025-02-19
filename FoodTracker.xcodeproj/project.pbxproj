@@ -26,12 +26,14 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Entry.swift,
+				EntryEnum.swift,
 			);
 			target = CE75F2042C8B1460001AD0A3 /* FoodTracker */;
 		};
 		CA2112FB2D63609C00EBAC57 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DetailView.swift,
 				EntryListView.swift,
 			);
 			target = CE75F2042C8B1460001AD0A3 /* FoodTracker */;
