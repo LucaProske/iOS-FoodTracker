@@ -46,6 +46,6 @@ struct EntrySubView: View {
     }
 }
 
-#Preview {
-    EntryListView()
-}
+//#Preview {
+//    EntryListView()
+//}

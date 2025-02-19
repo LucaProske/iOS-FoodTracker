@@ -8,12 +8,7 @@
 import SwiftUI
 // 1.3 Array anlegen \\
 struct EntryListView: View {
-    @State var entries: [Entry] = [
-        Entry(title: "Haferflocken", calories: 300, category: .food),
-        Entry(title: "Müsli", calories: 250, category: .snack),
-        Entry(title: "Erbeeren", calories: 110, category: .food),
-        Entry(title: "Cafe", calories: 80, category: .drink)
-    ]
+    @Binding var entries: [Entry]
     @State private var showDeleteAlert = false
     @State private var showSheet = false
     @Environment(\.dismiss) var dismiss: DismissAction
@@ -55,8 +50,8 @@ struct EntryListView: View {
 }
 
 
-#Preview {
-    NavigationStack{
-        EntryListView()
-    }
-}
+//#Preview {
+//    NavigationStack{
+//        EntryListView(entries: )
+//    }
+//}
