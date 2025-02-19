@@ -22,9 +22,9 @@ struct EntryListView: View {
         NavigationStack {
             List {
                 Section("Mahlzeiten: \(entries.count)") {
-                    EntrySubView(entries: $entries)
+                        EntrySubView(entries: $entries)
                 }
-                .padding()
+//                .padding()
                 Button("Mahlzeit hinzufügen"){
                     showSheet.toggle()
                 }

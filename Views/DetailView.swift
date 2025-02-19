@@ -6,14 +6,16 @@
 //
 
 import SwiftUI
+// 3.3 Detailansicht Navigation \\
 struct DetailView: View {
-    @Binding var entries: [Entry]
+    let entry: Entry
+//    @State private var selectedEntryName: Entry?
     var body: some View {
-        Text("Hallo ich bin Luca")
+            Text("\(entry.category.rawValue)")
     }
 }
 
 
-#Preview {
-    DetailView(entries: .constant([]))
-}
+//#Preview {
+//    DetailView(entry: .)
+//}

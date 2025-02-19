@@ -23,7 +23,7 @@ struct EntrySubView: View {
                 Spacer()
                 Text(entry.title)
                 Divider()
-                NavigationLink(destination: DetailView(entries: $entries)){}
+                NavigationLink(destination: DetailView(entry: entry)){}
                     .frame(width: 10)
             }
             // 1.6 Swipe Action "Löschen" integrieren \\
