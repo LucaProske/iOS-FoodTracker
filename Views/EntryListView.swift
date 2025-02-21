@@ -14,19 +14,21 @@ struct EntryListView: View {
     @Environment(\.dismiss) var dismiss: DismissAction
     var body: some View {
         // 1.4 Liste hinzufügen, 1.5 Styling hinzufügen \\
-        NavigationStack {
+//        NavigationStack{
             List {
                 Section("Mahlzeiten: \(entries.count)") {
-                        EntrySubView(entries: $entries)
+                    EntrySubView(entries: $entries)
                 }
-//                .padding()
-                Button("Mahlzeit hinzufügen"){
-                    showSheet.toggle()
-                }
+                .padding()
                 Button("Alles Löschen"){
                     showDeleteAlert.toggle()
                 }
                 .tint(.red)
+            }
+//        }
+        .toolbar {
+            Button("Hinzufügen", systemImage: "plus"){
+                showSheet.toggle()
             }
         }
         // 3.2 Liste im NavigationStack \\
@@ -50,8 +52,6 @@ struct EntryListView: View {
 }
 
 
-//#Preview {
-//    NavigationStack{
-//        EntryListView(entries: )
-//    }
-//}
+#Preview {
+    DashBoardView()
+}
